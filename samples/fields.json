@@ -1,0 +1,60 @@
+{
+  "pallets": {
+    "id": "text",
+    "lot": "text",
+    "sourcePallet": "text",
+    "units": "int",
+    "valueEach": "int",
+    "commercial": "text"
+  },
+  "transfers": {
+    "id": "text",
+    "pallet": "@pallets",
+    "kind": "text",
+    "fromBox": "text",
+    "toBox": "text",
+    "occurred": "int",
+    "received": "int",
+    "carrier": "text",
+    "replaces": "text"
+  },
+  "thermographs": {
+    "id": "text",
+    "box": "text",
+    "from": "int",
+    "to": "int",
+    "code": "text"
+  },
+  "receiving": {
+    "id": "text",
+    "pallet": "@pallets",
+    "accepted": "int",
+    "refused": "int",
+    "missing": "int",
+    "at": "int"
+  },
+  "inspections": {
+    "id": "text",
+    "pallet": "@pallets",
+    "receiving": "@receiving",
+    "coveredUnits": "int",
+    "damage": "text",
+    "at": "int"
+  },
+  "risk_evidence": {
+    "id": "text",
+    "commercial": "text",
+    "party": "text",
+    "from": "int",
+    "to": "int",
+    "transfer": "text"
+  },
+  "payments": {
+    "id": "text",
+    "inspection": "@inspections",
+    "payer": "text",
+    "party": "text",
+    "cents": "int",
+    "at": "int"
+  }
+}

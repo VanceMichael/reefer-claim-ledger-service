@@ -1,0 +1,204 @@
+{
+  "pallets": [
+    {
+      "id": "PL1",
+      "lot": "L1",
+      "sourcePallet": null,
+      "units": 40,
+      "valueEach": 3800,
+      "commercial": "BUY-5"
+    },
+    {
+      "id": "PL2",
+      "lot": "L2",
+      "sourcePallet": null,
+      "units": 25,
+      "valueEach": 4100,
+      "commercial": "BUY-6"
+    },
+    {
+      "id": "PL1A",
+      "lot": "L1",
+      "sourcePallet": "PL1",
+      "units": 15,
+      "valueEach": 3800,
+      "commercial": "BUY-5"
+    },
+    {
+      "id": "PL1B",
+      "lot": "L1",
+      "sourcePallet": "PL1",
+      "units": 25,
+      "valueEach": 3800,
+      "commercial": "BUY-5"
+    }
+  ],
+  "transfers": [
+    {
+      "id": "X1",
+      "pallet": "PL1",
+      "kind": "load",
+      "fromBox": null,
+      "toBox": "BOX-A",
+      "occurred": 5,
+      "received": 7,
+      "carrier": "C1",
+      "replaces": null
+    },
+    {
+      "id": "X2",
+      "pallet": "PL2",
+      "kind": "load",
+      "fromBox": null,
+      "toBox": "BOX-A",
+      "occurred": 5,
+      "received": 7,
+      "carrier": "C1",
+      "replaces": null
+    },
+    {
+      "id": "X3",
+      "pallet": "PL1A",
+      "kind": "transfer",
+      "fromBox": "BOX-A",
+      "toBox": "BOX-B",
+      "occurred": 70,
+      "received": 80,
+      "carrier": "C2",
+      "replaces": null
+    },
+    {
+      "id": "X4",
+      "pallet": "PL1B",
+      "kind": "sealChanged",
+      "fromBox": "BOX-A",
+      "toBox": "BOX-A",
+      "occurred": 72,
+      "received": 74,
+      "carrier": "C1",
+      "replaces": null
+    },
+    {
+      "id": "X5",
+      "pallet": "PL1A",
+      "kind": "transfer",
+      "fromBox": "BOX-A",
+      "toBox": "BOX-C",
+      "occurred": 72,
+      "received": 178,
+      "carrier": "C3",
+      "replaces": "X3"
+    }
+  ],
+  "thermographs": [
+    {
+      "id": "G1",
+      "box": "BOX-A",
+      "from": 58,
+      "to": 82,
+      "code": "excursion"
+    },
+    {
+      "id": "G2",
+      "box": "BOX-B",
+      "from": 86,
+      "to": 121,
+      "code": "excursion"
+    },
+    {
+      "id": "G3",
+      "box": "BOX-C",
+      "from": 88,
+      "to": 106,
+      "code": "inRange"
+    }
+  ],
+  "receiving": [
+    {
+      "id": "R1",
+      "pallet": "PL1A",
+      "accepted": 9,
+      "refused": 6,
+      "missing": 0,
+      "at": 150
+    },
+    {
+      "id": "R2",
+      "pallet": "PL1B",
+      "accepted": 23,
+      "refused": 2,
+      "missing": 0,
+      "at": 153
+    },
+    {
+      "id": "R3",
+      "pallet": "PL2",
+      "accepted": 24,
+      "refused": 0,
+      "missing": 1,
+      "at": 154
+    }
+  ],
+  "inspections": [
+    {
+      "id": "J1",
+      "pallet": "PL1A",
+      "receiving": "R1",
+      "coveredUnits": 4,
+      "damage": "impact",
+      "at": 153
+    },
+    {
+      "id": "J2",
+      "pallet": "PL1B",
+      "receiving": "R2",
+      "coveredUnits": 2,
+      "damage": "compression",
+      "at": 155
+    }
+  ],
+  "risk_evidence": [
+    {
+      "id": "O1",
+      "commercial": "BUY-5",
+      "party": "exporter",
+      "from": 0,
+      "to": 75,
+      "transfer": "交承运方确认"
+    },
+    {
+      "id": "O2",
+      "commercial": "BUY-5",
+      "party": "buyer",
+      "from": 75,
+      "to": 300,
+      "transfer": "交承运方确认"
+    },
+    {
+      "id": "O3",
+      "commercial": "BUY-6",
+      "party": "buyer",
+      "from": 0,
+      "to": 300,
+      "transfer": "装船风险转移"
+    }
+  ],
+  "payments": [
+    {
+      "id": "PY-1",
+      "inspection": "J1",
+      "payer": "C2",
+      "party": "exporter",
+      "cents": 9200,
+      "at": 165
+    },
+    {
+      "id": "PY-2",
+      "inspection": "J2",
+      "payer": "C1",
+      "party": "exporter",
+      "cents": 5400,
+      "at": 166
+    }
+  ]
+}
